@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PsiAgenda — organização de solicitações e horários do serviço-escola de Psicologia.">
+  <title>PsiAgenda | Gestão de agendamentos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="PsiAgenda início">
+        <span class="brand-mark"><i data-lucide="brain"></i></span>
+        <span><strong>PsiAgenda</strong><small>GESTÃO ACADÊMICA</small></span>
+      </a>
+
+      <div class="workspace-label">ESPAÇO DE TRABALHO</div>
+      <nav class="nav-menu" aria-label="Menu principal">
+        <a class="nav-link active" href="#overview" data-view="overview"><i data-lucide="layout-dashboard"></i><span>Visão geral</span></a>
+        <a class="nav-link" href="#appointments" data-view="appointments"><i data-lucide="calendar-days"></i><span>Agendamentos</span><span class="nav-count" id="pendingNavCount">3</span></a>
+        <a class="nav-link" href="#schedule" data-view="schedule"><i data-lucide="calendar-check"></i><span>Disponibilidade</span></a>
+      </nav>
+
+      <div class="workspace-label management-label">GERENCIAMENTO</div>
+      <nav class="nav-menu">
+        <a class="nav-link" href="#people" data-view="people"><i data-lucide="users"></i><span>Equipe</span></a>
+        <a class="nav-link" href="#reports" data-view="reports"><i data-lucide="chart-no-axes-column"></i><span>Relatórios</span></a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-icon"><i data-lucide="life-buoy"></i></span>
+          <strong>Precisa de ajuda?</strong>
+          <p>Consulte o guia de utilização do PsiAgenda.</p>
+          <button class="text-button" id="helpButton">Acessar guia <i data-lucide="arrow-up-right"></i></button>
+        </div>
+        <button class="profile-button" id="profileButton">
+          <span class="avatar">MA</span>
+          <span class="profile-copy"><strong>Marina Alves</strong><small>Administradora</small></span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuButton" aria-label="Abrir menu"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong id="breadcrumbCurrent">Visão geral</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button notification-button" id="notificationButton" aria-label="Notificações"><i data-lucide="bell"></i><span class="notification-dot"></span></button>
+          <span class="topbar-avatar">MA</span>
+        </div>
+      </header>
+
+      <section class="page-view active" id="overviewView">
+        <div class="page-heading">
+          <div><p class="eyebrow">SEGUNDA-FEIRA, 30 DE NOVEMBRO</p><h1>Bom dia, Marina <span class="wave">✦</span></h1><p class="page-subtitle">Aqui está o resumo da rotina do serviço-escola.</p></div>
+          <button class="button button-primary" id="newAppointmentButton"><i data-lucide="plus"></i>Novo agendamento</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Agendamentos do mês</span><span class="stat-icon lavender"><i data-lucide="calendar-check"></i></span></div><div class="stat-value" id="totalStat">24</div><div class="stat-foot"><span class="trend positive"><i data-lucide="trending-up"></i> 12%</span><span>vs. mês anterior</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Solicitações pendentes</span><span class="stat-icon peach"><i data-lucide="clock-3"></i></span></div><div class="stat-value" id="pendingStat">3</div><div class="stat-foot"><span class="muted-dot"></span><span>Aguardando análise</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Horários disponíveis</span><span class="stat-icon mint"><i data-lucide="calendar-plus"></i></span></div><div class="stat-value" id="availableStat">18</div><div class="stat-foot"><span class="trend positive">+4</span><span>nesta semana</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Atendimentos confirmados</span><span class="stat-icon blue"><i data-lucide="check-circle-2"></i></span></div><div class="stat-value" id="confirmedStat">21</div><div class="stat-foot"><span class="trend positive"><i data-lucide="trending-up"></i> 8%</span><span>neste mês</span></div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel appointments-panel">
+            <div class="panel-heading"><div><h2>Solicitações recentes</h2><p>Acompanhe e gerencie os pedidos de agendamento.</p></div><button class="link-button" data-go="appointments">Ver todos <i data-lucide="arrow-right"></i></button></div>
+            <div class="table-wrap"><table><thead><tr><th>SOLICITANTE</th><th>MODALIDADE</th><th>DATA E HORÁRIO</th><th>STATUS</th><th></th></tr></thead><tbody id="recentAppointments"></tbody></table></div>
+          </section>
+          <section class="panel schedule-panel">
+            <div class="panel-heading"><div><h2>Agenda de hoje</h2><p>30 de novembro de 2026</p></div><button class="icon-button small" data-go="schedule" aria-label="Abrir agenda"><i data-lucide="arrow-up-right"></i></button></div>
+            <div class="agenda-list" id="todayAgenda"></div>
+            <button class="button button-secondary full-width" data-go="schedule">Ver disponibilidade</button>
+          </section>
+        </div>
+
+        <section class="insight-banner"><div class="insight-symbol"><i data-lucide="sparkles"></i></div><div><strong>Organização que acolhe.</strong><p>O PsiAgenda ajuda a equipe a dedicar menos tempo à organização e mais atenção às atividades do serviço-escola.</p></div><span class="banner-decoration">ψ</span></section>
+      </section>
+
+      <section class="page-view" id="appointmentsView">
+        <div class="page-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h1>Agendamentos</h1><p class="page-subtitle">Gerencie as solicitações recebidas pelo serviço-escola.</p></div><button class="button button-primary" id="newAppointmentButton2"><i data-lucide="plus"></i>Novo agendamento</button></div>
+        <div class="panel">
+          <div class="toolbar"><div class="search-box"><i data-lucide="search"></i><input id="searchInput" type="search" placeholder="Buscar solicitante..."></div><select id="statusFilter" aria-label="Filtrar por status"><option value="all">Todos os status</option><option value="Pendente">Pendente</option><option value="Confirmado">Confirmado</option><option value="Cancelado">Cancelado</option><option value="Rejeitado">Rejeitado</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>SOLICITANTE</th><th>MODALIDADE</th><th>DATA E HORÁRIO</th><th>RESPONSÁVEL</th><th>STATUS</th><th>AÇÕES</th></tr></thead><tbody id="allAppointments"></tbody></table></div>
+          <div class="empty-state hidden" id="emptyState"><i data-lucide="calendar-x"></i><strong>Nenhum agendamento encontrado</strong><span>Tente alterar os filtros ou criar uma nova solicitação.</span></div>
+        </div>
+      </section>
+
+      <section class="page-view" id="scheduleView">
+        <div class="page-heading"><div><p class="eyebrow">PLANEJAMENTO</p><h1>Disponibilidade</h1><p class="page-subtitle">Consulte os horários e organize a agenda da equipe.</p></div><button class="button button-primary" id="addSlotButton"><i data-lucide="plus"></i>Adicionar horário</button></div>
+        <div class="schedule-layout"><section class="panel"><div class="panel-heading"><div><h2>Agenda semanal</h2><p>Semana de 30 de novembro a 4 de dezembro</p></div><span class="tag tag-neutral">Semana atual</span></div><div class="week-grid" id="weekGrid"></div></section><section class="panel"><h2>Resumo da disponibilidade</h2><p class="panel-description">Distribuição dos horários desta semana.</p><div class="availability-summary"><div><span class="summary-dot available-dot"></span>Disponíveis <strong>18</strong></div><div><span class="summary-dot booked-dot"></span>Reservados <strong>12</strong></div><div><span class="summary-dot blocked-dot"></span>Indisponíveis <strong>5</strong></div></div><div class="availability-note"><i data-lucide="info"></i><span>Os horários exibidos são dados demonstrativos. Ajuste-os conforme a rotina real do serviço-escola.</span></div></section></div>
+      </section>
+
+      <section class="page-view" id="peopleView">
+        <div class="page-heading"><div><p class="eyebrow">CADASTROS</p><h1>Equipe</h1><p class="page-subtitle">Visualize a equipe responsável pelos horários.</p></div></div>
+        <div class="people-grid"><article class="person-card"><span class="person-avatar avatar-purple">CL</span><h3>Camila Lima</h3><p>Psicóloga supervisora</p><span class="tag tag-success">Ativa</span></article><article class="person-card"><span class="person-avatar avatar-peach">RF</span><h3>Rafael Ferreira</h3><p>Psicólogo supervisor</p><span class="tag tag-success">Ativo</span></article><article class="person-card"><span class="person-avatar avatar-blue">JS</span><h3>Juliana Santos</h3><p>Estagiária de Psicologia</p><span class="tag tag-success">Ativa</span></article></div>
+        <p class="demo-note"><i data-lucide="info"></i> Dados fictícios para demonstração acadêmica.</p>
+      </section>
+
+      <section class="page-view" id="reportsView">
+        <div class="page-heading"><div><p class="eyebrow">INDICADORES</p><h1>Relatórios</h1><p class="page-subtitle">Uma visão geral dos dados de agendamento.</p></div></div>
+        <div class="stats-grid report-stats"><article class="stat-card"><div class="stat-top"><span>Total de solicitações</span><span class="stat-icon lavender"><i data-lucide="inbox"></i></span></div><div class="stat-value" id="reportTotal">24</div><div class="stat-foot">Registros demonstrativos</div></article><article class="stat-card"><div class="stat-top"><span>Taxa de confirmação</span><span class="stat-icon mint"><i data-lucide="check-check"></i></span></div><div class="stat-value">87,5%</div><div class="stat-foot">Indicador ilustrativo</div></article></div>
+        <section class="panel report-panel"><h2>Solicitações por status</h2><div id="reportBars" class="report-bars"></div></section>
+      </section>
+
+      <footer class="footer"><span>© 2026 PsiAgenda · Projeto acadêmico</span><span>Feito para apoiar o serviço-escola de Psicologia <b>ψ</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="appointmentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-heading"><div><p class="eyebrow">NOVA SOLICITAÇÃO</p><h2 id="modalTitle">Novo agendamento</h2><p>Preencha os dados para registrar uma solicitação.</p></div><button class="icon-button" id="closeModal" aria-label="Fechar"><i data-lucide="x"></i></button></div>
+      <form id="appointmentForm">
+        <label>Nome do solicitante<input name="name" required maxlength="70" placeholder="Ex.: Ana Oliveira"></label>
+        <div class="form-row"><label>Modalidade<select name="type" required><option value="">Selecione</option><option>Triagem inicial</option><option>Atendimento individual</option><option>Orientação</option></select></label><label>Responsável<select name="professional" required><option value="">Selecione</option><option>Camila Lima</option><option>Rafael Ferreira</option><option>Juliana Santos</option></select></label></div>
+        <div class="form-row"><label>Data<input type="date" name="date" id="appointmentDate" required></label><label>Horário<select name="time" required><option value="">Selecione a data primeiro</option></select></label></div>
+        <label>Observação administrativa <span class="optional">(opcional)</span><textarea name="notes" rows="2" maxlength="180" placeholder="Informação não clínica para organização..."></textarea></label>
+        <div class="privacy-note"><i data-lucide="shield-check"></i><span>Não insira diagnósticos, relatos pessoais ou informações clínicas neste protótipo.</span></div>
+        <div class="modal-actions"><button type="button" class="button button-secondary" id="cancelModal">Cancelar</button><button type="submit" class="button button-primary">Salvar solicitação</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><i data-lucide="check-circle-2"></i><span id="toastMessage">Ação realizada.</span></div>
+  <script src="js/storage.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

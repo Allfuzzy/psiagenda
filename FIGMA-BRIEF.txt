@@ -1,0 +1,49 @@
+PSIAGENDA — BRIEF DE DESIGN PARA FIGMA
+
+Objetivo:
+Desenhar uma aplicação web administrativa para organizar solicitações e horários de um serviço-escola universitário de Psicologia.
+
+Direção visual:
+SaaS moderno, acolhedor, organizado e profissional. Evitar clichês visuais de saúde mental e evitar aparência infantil. Usar bastante espaço em branco, bordas sutis, cartões discretos e hierarquia tipográfica clara.
+
+Frames:
+- Desktop: 1440 × 1024
+- Tablet: 768 × 1024
+- Mobile: 390 × 844
+
+Cores:
+- Primary: #6855A5
+- Primary dark: #514184
+- Primary soft: #F0EDFA
+- Background: #F8F8FB
+- Surface: #FFFFFF
+- Ink: #28263A
+- Muted: #858398
+- Success: #258765
+- Warning: #BB7B35
+- Danger: #BD5D67
+
+Tipografia:
+- Headings: Manrope 700/800
+- Interface/body: DM Sans 400/500/600/700
+
+Componentes:
+- Sidebar fixa de 252px com marca, navegação e perfil.
+- Topbar com breadcrumb, data, notificações e avatar.
+- Cards de indicadores com ícone e número.
+- Tabela com solicitante, modalidade, data/horário, status e ações.
+- Badges: Pendente (âmbar), Confirmado (verde), Cancelado (vermelho), Rejeitado (neutro).
+- Modal de novo agendamento.
+- Agenda semanal em colunas.
+- Estados vazios, feedback toast e versão mobile com menu recolhível.
+
+Telas:
+1. Dashboard: saudação, quatro indicadores, solicitações recentes e agenda do dia.
+2. Agendamentos: busca, filtro por status e tabela de gerenciamento.
+3. Disponibilidade: agenda semanal e resumo de horários.
+4. Equipe: cartões de membros fictícios.
+5. Relatórios: indicadores e barras por status.
+6. Modal: formulário de solicitação com aviso de privacidade.
+
+Observação:
+Usar somente dados fictícios. Não incluir prontuários, diagnósticos ou dados clínicos.
